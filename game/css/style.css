@@ -1,0 +1,206 @@
+/* The Last Light of Gull Rock — layout and look. The stage is a fixed
+   1280x720 desktop frame so screenshots are identical every run. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #14101f;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  background: #1c1730;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ---- painted scene ---- */
+#scene-wrap {
+  position: relative;
+  width: 1280px;
+  height: 520px;
+  flex: 0 0 520px;
+  overflow: hidden;
+}
+
+#scene { display: block; width: 1280px; height: 520px; }
+
+#title-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(20, 14, 36, 0.82);
+  color: #ffd98a;
+  border: 2px solid #ffd98a;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* ---- hotspots: big, labelled, obviously clickable ---- */
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 14, 36, 0.55);
+  border: 2px solid rgba(255, 217, 138, 0.9);
+  border-radius: 999px;
+  padding: 6px 14px 6px 8px;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.12s;
+}
+.hotspot:hover, .hotspot:focus-visible {
+  background: rgba(255, 217, 138, 0.92);
+  transform: translate(-50%, -50%) scale(1.08);
+  outline: none;
+}
+.hotspot:hover .hs-label, .hotspot:focus-visible .hs-label { color: #241a33; }
+.hotspot .hs-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffd98a;
+  border: 2px solid #241a33;
+  flex: 0 0 16px;
+}
+.hotspot:hover .hs-dot, .hotspot:focus-visible .hs-dot { background: #c0392b; }
+.hotspot .hs-label {
+  color: #fff6d8;
+  font-size: 19px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.hotspot.solved { border-color: #7dd87d; }
+.hotspot.solved .hs-dot { background: #7dd87d; }
+
+/* ---- win banner ---- */
+#win-banner {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  background: rgba(20, 14, 36, 0.94);
+  border: 3px solid #ffd98a;
+  border-radius: 14px;
+  padding: 26px 30px;
+  text-align: center;
+  z-index: 5;
+}
+.win-title {
+  color: #ffd98a;
+  font-size: 40px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+.win-text {
+  color: #fff6d8;
+  font-size: 22px;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+#play-again {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: bold;
+  color: #241a33;
+  background: #ffd98a;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 28px;
+  cursor: pointer;
+}
+#play-again:hover { background: #ffe9b0; }
+
+/* ---- dialogue line ---- */
+#dialogue {
+  flex: 0 0 104px;
+  background: #241d42;
+  border-top: 3px solid #ffd98a;
+  padding: 12px 24px 8px;
+  color: #fff6d8;
+}
+#speaker {
+  color: #ffd98a;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+#line {
+  font-size: 24px;
+  line-height: 1.35;
+  min-height: 64px;
+}
+#hint {
+  color: #b9aed6;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* ---- inventory strip ---- */
+#inventory-bar {
+  flex: 0 0 96px;
+  background: #171228;
+  border-top: 2px solid #4a3a72;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 24px;
+}
+#inventory-label {
+  color: #ffd98a;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+#inventory-slots {
+  display: flex;
+  gap: 12px;
+}
+.inv-slot {
+  width: 148px;
+  height: 68px;
+  border: 2px dashed #6b5a9e;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  cursor: default;
+  font-family: Georgia, serif;
+  text-align: left;
+}
+.inv-slot.empty { justify-content: center; color: #6b5a9e; font-size: 15px; font-style: italic; }
+.inv-slot.filled {
+  border-style: solid;
+  border-color: #ffd98a;
+  background: rgba(255, 217, 138, 0.12);
+  cursor: pointer;
+  color: #fff6d8;
+}
+.inv-slot.filled:hover { background: rgba(255, 217, 138, 0.28); }
+.inv-slot.selected {
+  background: #ffd98a;
+  color: #241a33;
+  border-color: #fff6d8;
+}
+.inv-slot .inv-icon { width: 40px; height: 40px; flex: 0 0 40px; }
+.inv-slot .inv-name { font-size: 18px; font-weight: bold; line-height: 1.15; }
+#inventory-note { color: #b9aed6; font-size: 15px; font-style: italic; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
