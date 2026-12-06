@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light of Gull Rock — a point and click adventure</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Last Light of Gull Rock, a point and click adventure game">
+  <div id="scene-wrap">
+    <!-- Painted scene: dusk at Gull Rock lighthouse. All art is inline SVG drawn for this game. -->
+    <svg id="scene" viewBox="0 0 1280 520" preserveAspectRatio="xMidYMid slice" role="img"
+         aria-label="A lighthouse on a rocky cliff at dusk, the sea below, a cottage, a shed, and two people">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b2350"/>
+          <stop offset="0.45" stop-color="#6b3a6e"/>
+          <stop offset="0.75" stop-color="#c65f4e"/>
+          <stop offset="1" stop-color="#f2a35e"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e8835a"/>
+          <stop offset="0.35" stop-color="#7a4a72"/>
+          <stop offset="1" stop-color="#2c2a55"/>
+        </linearGradient>
+        <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5d4a63"/>
+          <stop offset="1" stop-color="#33283e"/>
+        </linearGradient>
+        <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f4ead6"/>
+          <stop offset="0.55" stop-color="#efe2c8"/>
+          <stop offset="1" stop-color="#c9b48f"/>
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ffd98a" stop-opacity="0.95"/>
+          <stop offset="0.6" stop-color="#ffb25e" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#ffb25e" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#fff6c9" stop-opacity="0.95"/>
+          <stop offset="1" stop-color="#ffd34d" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffe98a" stop-opacity="0.85"/>
+          <stop offset="1" stop-color="#ffe98a" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- sky, stars, sun -->
+      <rect x="0" y="0" width="1280" height="330" fill="url(#sky)"/>
+      <g fill="#fff" opacity="0.9">
+        <circle cx="90" cy="40" r="2"/><circle cx="220" cy="70" r="1.6"/><circle cx="380" cy="30" r="2"/>
+        <circle cx="520" cy="55" r="1.5"/><circle cx="700" cy="28" r="2"/><circle cx="830" cy="60" r="1.6"/>
+        <circle cx="1050" cy="35" r="2"/><circle cx="1180" cy="70" r="1.6"/><circle cx="300" cy="100" r="1.4"/>
+        <circle cx="620" cy="95" r="1.4"/><circle cx="960" cy="105" r="1.4"/>
+      </g>
+      <circle cx="180" cy="265" r="120" fill="url(#sunGlow)"/>
+      <circle cx="180" cy="265" r="42" fill="#ffd98a"/>
+      <g fill="#3a2b4d" opacity="0.85">
+        <path d="M640 92 q10 -10 20 0 q10 -10 20 0" fill="none" stroke="#3a2b4d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M760 70 q8 -8 16 0 q8 -8 16 0" fill="none" stroke="#3a2b4d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M420 120 q8 -8 16 0 q8 -8 16 0" fill="none" stroke="#3a2b4d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M1020 130 q8 -8 16 0 q8 -8 16 0" fill="none" stroke="#3a2b4d" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- distant headland -->
+      <path d="M0 330 L120 300 L260 322 L420 306 L560 326 L560 360 L0 360 Z" fill="#4a3560" opacity="0.8"/>
+
+      <!-- sea -->
+      <rect x="0" y="330" width="1280" height="190" fill="url(#sea)"/>
+      <g stroke="#f2a35e" stroke-width="3" stroke-linecap="round" opacity="0.55" fill="none">
+        <path d="M60 380 q40 -10 80 0 t80 0 t80 0"/>
+        <path d="M300 420 q40 -10 80 0 t80 0 t80 0"/>
+        <path d="M700 400 q40 -10 80 0 t80 0 t80 0"/>
+        <path d="M120 450 q40 -10 80 0 t80 0 t80 0"/>
+        <path d="M900 460 q40 -10 80 0 t80 0 t80 0"/>
+      </g>
+      <!-- the ship waiting for the light, in open water off the headland -->
+      <g id="ship" transform="translate(395 388)">
+        <path d="M0 18 L110 18 L96 34 L14 34 Z" fill="#241a33"/>
+        <rect x="50" y="-14" width="5" height="32" fill="#241a33"/>
+        <path d="M55 -14 L55 14 L92 14 Z" fill="#f4ead6"/>
+        <path d="M50 -8 L50 12 L24 12 Z" fill="#e8b25e"/>
+      </g>
+
+      <!-- cliff + grass headland -->
+      <path d="M700 520 L700 380 Q780 330 900 320 Q1080 300 1280 330 L1280 520 Z" fill="url(#cliff)"/>
+      <path d="M700 380 Q780 330 900 320 Q1080 300 1280 330 L1280 360 Q1100 335 950 348 Q800 360 700 410 Z" fill="#4c6b3f"/>
+      <path d="M0 520 L0 430 Q180 400 360 420 Q520 435 700 470 L700 520 Z" fill="#4c6b3f"/>
+      <path d="M0 430 Q180 400 360 420 Q520 435 700 470 L700 486 Q520 452 360 436 Q180 418 0 448 Z" fill="#5d7d47"/>
+
+      <!-- winding path -->
+      <path d="M430 520 Q470 470 560 450 Q660 428 760 400 L790 412 Q680 448 580 466 Q490 486 470 520 Z" fill="#8a6f4d"/>
+      <path d="M300 520 Q330 480 400 462 L412 476 Q350 492 330 520 Z" fill="#8a6f4d"/>
+
+      <!-- cottage -->
+      <g id="cottage">
+        <rect x="120" y="330" width="210" height="120" fill="#e8d9b0"/>
+        <path d="M105 332 L225 268 L345 332 Z" fill="#a34a3a"/>
+        <rect x="140" y="355" width="44" height="44" fill="#ffd98a" stroke="#7a4a2e" stroke-width="4"/>
+        <line x1="162" y1="355" x2="162" y2="399" stroke="#7a4a2e" stroke-width="3"/>
+        <line x1="140" y1="377" x2="184" y2="377" stroke="#7a4a2e" stroke-width="3"/>
+        <rect x="262" y="355" width="44" height="44" fill="#ffd98a" stroke="#7a4a2e" stroke-width="4"/>
+        <line x1="284" y1="355" x2="284" y2="399" stroke="#7a4a2e" stroke-width="3"/>
+        <line x1="262" y1="377" x2="306" y2="377" stroke="#7a4a2e" stroke-width="3"/>
+        <!-- the cottage door: hotspot 1 -->
+        <rect x="205" y="368" width="52" height="82" rx="6" fill="#6b3a2e" stroke="#3f221a" stroke-width="4"/>
+        <circle cx="248" cy="410" r="5" fill="#ffd98a"/>
+        <rect x="228" y="252" width="26" height="40" fill="#8a6f4d"/>
+        <path d="M222 252 h38 l6 -14 h-50 Z" fill="#5d4a35"/>
+      </g>
+
+      <!-- flowerpot with geraniums: hotspot 2 -->
+      <g id="flowerpot">
+        <path d="M352 448 h56 l-8 34 h-40 Z" fill="#b4552d"/>
+        <rect x="348" y="442" width="64" height="10" rx="3" fill="#d4693a"/>
+        <circle cx="362" cy="432" r="11" fill="#d63a4e"/>
+        <circle cx="380" cy="424" r="12" fill="#e84a5e"/>
+        <circle cx="398" cy="432" r="11" fill="#d63a4e"/>
+        <path d="M372 442 q-6 -14 2 -22 M388 442 q4 -16 12 -20" stroke="#3f6b2f" stroke-width="4" fill="none"/>
+      </g>
+
+      <!-- tool shed: hotspot 3 -->
+      <g id="shed">
+        <rect x="520" y="372" width="120" height="86" fill="#7a5233"/>
+        <path d="M508 374 L580 330 L652 374 Z" fill="#5d3d24"/>
+        <rect x="556" y="398" width="48" height="60" fill="#4a2e1c" stroke="#2e1c10" stroke-width="3"/>
+        <circle cx="596" cy="428" r="4" fill="#ffd98a"/>
+        <line x1="520" y1="400" x2="640" y2="400" stroke="#5d3d24" stroke-width="3"/>
+        <line x1="520" y1="428" x2="640" y2="428" stroke="#5d3d24" stroke-width="3"/>
+        <circle cx="532" cy="386" r="6" fill="#ffd98a" opacity="0.8"/>
+      </g>
+
+      <!-- Old Bram on his bench: hotspot 5 (NPC) -->
+      <g id="bram">
+        <rect x="690" y="428" width="110" height="10" rx="4" fill="#6b4a2e"/>
+        <rect x="700" y="438" width="8" height="26" fill="#4a2e1c"/>
+        <rect x="782" y="438" width="8" height="26" fill="#4a2e1c"/>
+        <rect x="690" y="396" width="10" height="36" rx="4" fill="#6b4a2e"/>
+        <!-- seated old keeper: navy coat, white beard, flat cap -->
+        <circle cx="726" cy="386" r="17" fill="#f0c8a0"/>
+        <path d="M710 392 q16 22 32 0 q-4 18 -16 18 q-12 0 -16 -18 Z" fill="#f4f4f4"/>
+        <path d="M708 378 a18 18 0 0 1 36 0 l0 -4 a18 12 0 0 0 -36 0 Z" fill="#3a4a6b"/>
+        <rect x="704" y="374" width="44" height="6" rx="3" fill="#2c3850"/>
+        <path d="M706 402 q20 -8 40 0 l4 28 q-24 8 -48 0 Z" fill="#3a4a6b"/>
+        <circle cx="720" cy="384" r="2" fill="#241a33"/><circle cx="734" cy="384" r="2" fill="#241a33"/>
+        <path d="M700 420 q10 8 18 2 M748 420 q10 6 14 -2" stroke="#2c3850" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- his walking cane, leaning on the bench beside him -->
+        <line x1="764" y1="398" x2="772" y2="452" stroke="#8a6f4d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M764 398 q-8 -6 -12 2" stroke="#8a6f4d" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- Mira, the keeper's daughter: the player character -->
+      <g id="mira">
+        <ellipse cx="452" cy="506" rx="26" ry="6" fill="#000" opacity="0.25"/>
+        <!-- red coat, yellow scarf, dark hair -->
+        <path d="M438 448 q14 -10 28 0 l6 44 q-20 8 -40 0 Z" fill="#c0392b"/>
+        <rect x="442" y="492" width="6" height="14" fill="#2c2a3a"/>
+        <rect x="458" y="492" width="6" height="14" fill="#2c2a3a"/>
+        <circle cx="452" cy="434" r="13" fill="#f0c8a0"/>
+        <path d="M439 432 a13 13 0 0 1 26 0 l0 -6 a13 9 0 0 0 -26 0 Z" fill="#2c2118"/>
+        <path d="M440 424 q-4 18 2 26 M464 424 q4 18 -2 26" stroke="#2c2118" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M440 446 q12 8 24 0 l2 8 q-14 6 -28 0 Z" fill="#f2c230"/>
+        <circle cx="447" cy="433" r="1.8" fill="#241a33"/><circle cx="457" cy="433" r="1.8" fill="#241a33"/>
+        <path d="M438 462 q-8 10 -4 20 M466 462 q8 10 4 20" stroke="#c0392b" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- her lantern, unlit until the end -->
+        <rect x="474" y="470" width="14" height="18" rx="3" fill="#3a3a4d" stroke="#ffd98a" stroke-width="2"/>
+        <path d="M476 470 q5 -8 10 0" stroke="#ffd98a" stroke-width="2" fill="none"/>
+      </g>
+
+      <!-- lighthouse tower on the cliff: hotspot 4 is the lamp room -->
+      <g id="lighthouse">
+        <rect x="952" y="180" width="96" height="150" fill="url(#tower)"/>
+        <rect x="952" y="210" width="96" height="26" fill="#c0392b"/>
+        <rect x="952" y="268" width="96" height="26" fill="#c0392b"/>
+        <rect x="986" y="230" width="28" height="34" rx="12" fill="#2c2a3a"/>
+        <rect x="992" y="238" width="16" height="18" rx="6" fill="#ffd98a" opacity="0.9"/>
+        <rect x="946" y="168" width="108" height="14" rx="4" fill="#3a3a4d"/>
+        <rect x="960" y="118" width="80" height="52" rx="6" fill="#2c2a3a"/>
+        <rect id="lamp-glass" x="968" y="126" width="64" height="36" rx="4" fill="#4a4a5e"/>
+        <circle id="lamp-core" cx="1000" cy="144" r="10" fill="#5a5a72"/>
+        <path d="M952 118 L1000 84 L1048 118 Z" fill="#c0392b"/>
+        <circle cx="1000" cy="80" r="6" fill="#ffd98a"/>
+        <rect x="940" y="330" width="120" height="12" fill="#33283e"/>
+        <!-- light beams: hidden until the lamp is lit -->
+        <g id="beams" opacity="0">
+          <polygon points="960,144 700,60 700,190" fill="url(#beamGrad)"/>
+          <polygon points="1040,144 1280,70 1280,200" fill="url(#beamGrad)"/>
+          <circle cx="1000" cy="144" r="46" fill="url(#lampGlow)"/>
+        </g>
+      </g>
+    </svg>
+
+    <div id="title-chip">THE LAST LIGHT OF GULL ROCK</div>
+    <div id="win-banner" hidden>
+      <div class="win-title">THE LIGHT IS LIT!</div>
+      <div class="win-text">The Meridian sees Gull Rock and steers for home. Mira did it — the storm will not take another ship.</div>
+      <button id="play-again" type="button">Play again</button>
+    </div>
+
+    <!-- Hotspots: big labelled buttons the player clicks -->
+    <button class="hotspot" id="hs-door" type="button" data-hotspot="door" style="left:15.5%;top:66%">
+      <span class="hs-dot"></span><span class="hs-label">Cottage Door</span>
+    </button>
+    <button class="hotspot" id="hs-pot" type="button" data-hotspot="pot" style="left:26.5%;top:82%">
+      <span class="hs-dot"></span><span class="hs-label">Flowerpot</span>
+    </button>
+    <button class="hotspot" id="hs-shed" type="button" data-hotspot="shed" style="left:41%;top:70%">
+      <span class="hs-dot"></span><span class="hs-label">Tool Shed</span>
+    </button>
+    <button class="hotspot" id="hs-bram" type="button" data-hotspot="bram" style="left:54%;top:72%">
+      <span class="hs-dot"></span><span class="hs-label">Old Bram</span>
+    </button>
+    <button class="hotspot" id="hs-lamp" type="button" data-hotspot="lamp" style="left:73%;top:20%">
+      <span class="hs-dot"></span><span class="hs-label">Lamp Room</span>
+    </button>
+  </div>
+
+  <!-- Dialogue line -->
+  <div id="dialogue" aria-live="polite">
+    <div id="speaker">MIRA</div>
+    <div id="line">Dusk is falling over Gull Rock, and the lighthouse lamp is dark. The Meridian is due before the storm — I have to light it.</div>
+    <div id="hint">Click a hotspot — or press Tab to move between them, Enter to use it. Click an inventory item, then a hotspot, to use it there.</div>
+  </div>
+
+  <!-- Inventory strip -->
+  <div id="inventory-bar">
+    <div id="inventory-label">INVENTORY</div>
+    <div id="inventory-slots"></div>
+    <div id="inventory-note">Two things fit in a keeper's pockets. Pick one up, then click where it belongs.</div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
